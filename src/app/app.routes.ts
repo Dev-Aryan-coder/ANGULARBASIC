@@ -59,10 +59,10 @@ export const routes: Routes = [
         path: 'productapi',
         component: ProductApiComponent
     },
-    {
-        path: 'product-detail/:productId',
-        component: ProductDetailsComponent
-    },
+    // {
+    //     path: 'product-detail/:productId',
+    //     component: ProductDetailsComponent
+    // },
     {
         path: 'recipeapi',
         component: RecipesapiComponent
