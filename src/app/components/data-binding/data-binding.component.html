@@ -1,0 +1,55 @@
+<ul>
+    <li>
+        <strong>One way data binding</strong>
+        <ol>
+            <li>
+                <span>Interpolation</span>
+                <p>my name is {{name}}</p>
+            </li>
+            <li>
+                <span>Property binding</span>
+                <div>
+                    <label for="name-input">Name: </label>
+                    <input id="name-input" type="text" [value]="name" aria-label="Name">
+                </div>
+                <div>
+                    <img src="" alt="Profile preview" [alt]="name">
+                </div>
+            </li>
+            <li>
+                <span>Style binding</span>
+                <h1 [style.color]="color">pillubhai is red!!!!</h1>
+                <button class="btn btn-success m-3" (click)="changeColor('green')">green</button>
+                <button class="btn btn-primary m-3" (click)="changeColor('blue')">blue</button>
+                <button class="btn btn-danger m-3" (click)="changeColor('red')">red</button>
+            </li>
+            <li>
+                <span>Event binding</span>
+                <button (click)="onclc()">click</button>
+            </li>
+        </ol>
+    </li>
+
+    <li>
+        <strong>Two way data binding</strong>
+        <ol>
+            <li>
+                <span>ng model (forms module)</span>
+                <div>
+                    <label for="two-way-name">Name: </label>
+                    <input id="two-way-name" type="text" [(ngModel)]="name" aria-label="Two-way Name">
+                </div>
+                <div>
+                    <label for="two-way-padding">Padding: </label>
+                    <input id="two-way-padding" type="text" [(ngModel)]="padding" aria-label="Two-way Padding">
+                </div>
+            </li>
+        </ol>
+    </li>
+
+    <li>
+        <p class="bg-color-red">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Veniam, dolorum cupiditate rerum,
+            sunt, corporis neque sit laboriosam dolore laborum blanditiis temporibus fuga consequuntur! Ratione numquam,
+            distinctio explicabo minima iste magnam.</p>
+    </li>
+</ul>

@@ -1,0 +1,16 @@
+<p>parent works!</p>
+<app-child [name]="username" *ngIf="isvisible">
+    <ul>
+        <li>apple</li>
+        <li>orange</li>
+        <li>banana</li>
+    </ul>
+
+</app-child>
+
+<hr>
+
+<button class="btn btn-primary m-3" (click)="changevisible()">show/hide</button>
+<button class="btn btn-primary m-3" (click)="changeName('parshuram')">parshuram</button>
+<button class="btn btn-primary m-3" (click)="changeName('vishnu')">vishnu</button>
+<button class="btn btn-primary m-3" (click)="changeName('shree ram')">shree ram</button>

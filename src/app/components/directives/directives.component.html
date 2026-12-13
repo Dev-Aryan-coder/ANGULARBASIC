@@ -1,0 +1,103 @@
+<p>directives works!</p>
+
+<p>Directives topic</p>
+
+<ul>
+    <li>
+        <p>Ngstyle,Ngclass,Ngmodel</p>
+        <h6 [ngClass]="classes">welcome nisha</h6>
+
+        <hr>
+        <p [ngClass]="{}"></p>
+
+        <div class="card mb-3" [ngClass]="{ 'text-white bg-dark': isDarkMode, 'text-dark bg-light': !isDarkMode }"
+            style="max-width: 18rem;">
+            <div class="card-header">Header</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ isDarkMode ? 'Dark card title' : 'Light card title' }}</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+            </div>
+        </div>
+        <button class="btn btn-primary m-3" (click)="changeTheme()">change theme</button>
+    </li>
+</ul>
+
+<hr>
+<h6>ngstyle</h6>
+
+<div [ngStyle]="getstyle()">
+    This box will change styling dynamically based on getstyle()!
+</div>
+
+
+<div class="mt-3">
+    <label for="textColor">Text color: </label>
+    <input id="textColor" type="text" [(ngModel)]="color" placeholder="e.g. red, yellow, #ffffff">
+</div>
+<div class="mt-2">
+    <label for="bgColor">Bg color: </label>
+    <input id="bgColor" type="text" [(ngModel)]="bgColor" placeholder="e.g. green, black, #1e293b">
+</div>
+
+
+
+
+<hr>
+<p>Structural directives</p>
+<p>ngif and ngfor</p>
+<hr>
+
+<p *ngIf="visible; else name">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis quasi nesciunt
+    provident numquam
+    repudiandae cum rem reiciendis quibusdam, ut nihil itaque laborum id voluptate excepturi ex? Consequatur consectetur
+    itaque incidunt?
+</p>
+<button class="btn btn-primary" (click)="CHANGEVISIBLE()">show/hide</button>
+
+<ng-template #name>
+    <h1>this content is hidden </h1>
+</ng-template>
+
+
+
+
+<p>ng switch</p>
+<hr>
+<label for="gradeSelect">Select Grade: </label>
+<select id="gradeSelect" [(ngModel)]="grade" class="form-control w-25 mb-3">
+    <option value="">-- Choose Grade --</option>
+    <option value="A">A</option>
+    <option value="B">B</option>
+    <option value="C">C</option>
+</select>
+
+<div [ngSwitch]="grade">
+    <p *ngSwitchCase="'A'" class="text-success font-weight-bold">Excellent! You got Grade A</p>
+    <p *ngSwitchCase="'B'" class="text-primary font-weight-bold">Good Job! You got Grade B</p>
+    <p *ngSwitchCase="'C'" class="text-warning font-weight-bold">Fair! You got Grade C</p>
+    <p *ngSwitchDefault class="text-muted">Please select a grade to see the result.</p>
+</div>
+
+<hr>
+<ul>
+    <li *ngFor="let i of students; let f = first">{{i}} <span *ngIf="f">(First Student)</span></li>
+</ul>
+
+<div>
+    <div *ngFor="let p of products">
+        <p>{{p.title}}</p>
+        <img src="{{p.image}}">
+    </div>
+</div>
+
+<div>
+    <div *ngFor="let b of books">
+        <div *ngIf="b.active">
+            <h3>{{ b.name }}</h3>
+            <p>Author: {{ b.author }}</p>
+            <p>Status: Active</p>
+            <hr>
+        </div>
+    </div>
+</div>

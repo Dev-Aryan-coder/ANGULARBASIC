@@ -1,0 +1,45 @@
+<p>formhandling works!</p>
+<form class="container mt-3 w-50" (ngSubmit)="onSubmit(myform)" #myform="ngForm">
+    <!-- name -->
+    <div class="mb-3">
+        <label for="name" class="form-label">Enter name</label>
+        <input id="name" name="name" type="text" class="form-control" placeholder="Enter name" #name="ngModel" required
+            minlength="2" ngModel>
+    </div>
+    <div *ngIf="name.invalid && (name.touched || name.dirty)">
+        <p *ngIf="name.errors?.['required']">name is required</p>
+        <p *ngIf="name.errors?.['minlength']">name must be at least 2 characters</p>
+    </div>
+    <!-- age -->
+    <div class="mb-3">
+        <label for="age" class="form-label">Enter age</label>
+        <input id="age" name="age" type="number" class="form-control" placeholder="Enter age" #age="ngModel" required
+            min="10" max="60" ngModel>
+    </div>
+    <div *ngIf="age.invalid && (age.touched || age.dirty)">
+        <p *ngIf="age.errors?.['required']">age is required</p>
+        <p *ngIf="age.errors?.['min']">age must be at least 10</p>
+        <p *ngIf="age.errors?.['max']">age must be at most 60</p>
+    </div>
+
+    <!-- email -->
+    <div class="mb-3">
+        <label for="email" class="form-label">Enter email</label>
+        <input id="email" name="email" type="email" class="form-control" placeholder="Enter email" #email="ngModel"
+            required ngModel>
+    </div>
+    <div *ngIf=" email.invalid && (email.touched || email.dirty)">
+        <p *ngIf="email.errors?.['required']">email is required</p>
+    </div>
+
+    <!-- password -->
+    <div class="mb-3">
+        <label for="password" class="form-label">Enter password</label>
+        <input id="password" name="password" type="password" class="form-control" placeholder="Enter password" required
+            #password="ngModel" ngModel>
+    </div>
+    <div *ngIf=" password.invalid && (password.touched || password.dirty)">
+        <p *ngIf="password.errors?.['required']">password is required</p>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="myform.invalid">Submit</button>
+</form>
